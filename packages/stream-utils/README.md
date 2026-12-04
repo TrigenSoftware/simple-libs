@@ -3,7 +3,6 @@
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
 [![Node version][node]][node-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -17,10 +16,7 @@
 [node]: https://img.shields.io/node/v/@simple-libs/stream-utils.svg
 [node-url]: https://nodejs.org
 
-[deps]: https://img.shields.io/librariesio/release/npm/@simple-libs/stream-utils
-[deps-url]: https://libraries.io/npm/@simple-libs%2Fstream-utils
-
-[size]: https://packagephobia.com/badge?p=@simple-libs/stream-utils
+[size]: https://badgen.net/packagephobia/install/@simple-libs/stream-utils
 [size-url]: https://packagephobia.com/result?p=@simple-libs/stream-utils
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/simple-libs/tests.yml?branch=main
