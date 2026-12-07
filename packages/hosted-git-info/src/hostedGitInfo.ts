@@ -3,6 +3,18 @@ import type {
   HostedGitInfo
 } from './types.js'
 
+/**
+ * Path segments that precede the branch name in branch page urls.
+ * GitLab and unknown hosts need the `-` separator, because their groups can be nested.
+ */
+const branchPaths: Record<HostType, string[]> = {
+  github: ['tree'],
+  gitlab: ['-/tree'],
+  bitbucket: ['src'],
+  sourcehut: ['tree'],
+  '': ['-/tree']
+}
+
 function getType(domain: string): HostType {
   if (domain.includes('github')) {
     return 'github'
@@ -101,6 +113,27 @@ export function parseHostedGitUrl(input: string): HostedGitInfo | null {
       host,
       owner,
       project
+    }
+  }
+
+  // git+https and https urls to a branch page
+  matches = input.match(/^(?:(?:git\+)?https|git):\/\/(?:[^@]+@)?(?:www\.)?([^@/]+)\/([^/#]+(?:\/[^/#]+)*?)\/([^/#]+)\/((?:-\/)?tree|src)\/([^/#]+)/)
+
+  if (matches) {
+    type = getType(matches[1])
+
+    if (branchPaths[type].includes(matches[4])) {
+      host = `http${type || input.includes('https://') ? 's' : ''}://${matches[1]}`
+      owner = matches[2]
+      project = matches[3].replace(/\.git$/, '')
+
+      return {
+        url: getRepositoryUrl(type, host, owner, project, matches[5]),
+        type,
+        host,
+        owner,
+        project
+      }
     }
   }
 
