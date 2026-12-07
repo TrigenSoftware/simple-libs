@@ -15,7 +15,7 @@ describe('hosted-git-info', () => {
       ['git+https://github.com/acme/acme.github.io.git', ''],
       ['https://github.com/acme/acme.github.io/tree/main', '/tree/main'],
       ['github:acme/acme.github.io.git#main', '/tree/main']
-    ])('preserves dots in the project name for %s', (url, path) => {
+    ])('should preserve dots in the project name for %s', (url, path) => {
       expect(parseHostedGitUrl(url)).toEqual({
         type: 'github',
         host: 'https://github.com',
@@ -25,7 +25,7 @@ describe('hosted-git-info', () => {
       })
     })
 
-    it('preserves a dotted project in a GitLab subgroup with a branch', () => {
+    it('should preserve a dotted project in a GitLab subgroup with a branch', () => {
       expect(parseHostedGitUrl('https://gitlab.com/group/subgroup/repo.js.git#fix/links')).toEqual({
         type: 'gitlab',
         host: 'https://gitlab.com',
