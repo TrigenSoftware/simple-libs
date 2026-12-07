@@ -3,7 +3,6 @@
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
 [![Node version][node]][node-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -17,10 +16,7 @@
 [node]: https://img.shields.io/node/v/@simple-libs/child-process-utils.svg
 [node-url]: https://nodejs.org
 
-[deps]: https://img.shields.io/librariesio/release/npm/@simple-libs/child-process-utils
-[deps-url]: https://libraries.io/npm/@simple-libs%2Fchild-process-utils
-
-[size]: https://packagephobia.com/badge?p=@simple-libs/child-process-utils
+[size]: https://badgen.net/packagephobia/install/@simple-libs/child-process-utils
 [size-url]: https://packagephobia.com/result?p=@simple-libs/child-process-utils
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/simple-libs/tests.yml?branch=main
