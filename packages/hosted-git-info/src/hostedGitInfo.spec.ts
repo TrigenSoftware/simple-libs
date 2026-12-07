@@ -35,6 +35,19 @@ describe('hosted-git-info', () => {
       })
     })
 
+    it.each([
+      'http://github.com/acme/acme.github.io',
+      'http://github.com/acme/acme.github.io.git',
+      'https://github.com/acme/acme.github.io.git/',
+      'http://github.com/acme/acme.github.io.git/tree/main'
+    ])('should preserve dots in the url for %s', (url) => {
+      expect(parseHostedGitUrl(url)).toEqual({
+        type: 'github',
+        host: 'https://github.com',
+        url: 'https://github.com/acme/acme.github.io'
+      })
+    })
+
     it('should parse all samples', () => {
       samples.forEach(([url, data]) => {
         expect(parseHostedGitUrl(url)).toEqual(data)

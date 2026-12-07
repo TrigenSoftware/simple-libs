@@ -147,7 +147,7 @@ export function parseHostedGitUrl(input: string): HostedGitInfo | null {
     host = `http${type || input.includes('https://') ? 's' : ''}://${matches[1]}`
 
     return {
-      url: `${host}${matches[2]?.replace(/\/?\.git.*/, '') || ''}`,
+      url: `${host}${matches[2]?.replace(/\/?\.git(?:[/?].*)?$/, '') || ''}`,
       type,
       host
     }
