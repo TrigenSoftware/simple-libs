@@ -73,11 +73,7 @@ describe('child-process-utils', () => {
     it('should throw an error if the process exits with a non-zero code', async () => {
       const childProcess = child('process.exit(1)')
 
-      await expect(async () => {
-        for await (const _ of outputStream(childProcess)) {
-          void _
-        }
-      }).rejects.toThrow('Process exited with non-zero code')
+      await expect(Array.fromAsync(outputStream(childProcess))).rejects.toThrow('Process exited with non-zero code')
     })
 
     it('should kill process on loop break', async () => {
