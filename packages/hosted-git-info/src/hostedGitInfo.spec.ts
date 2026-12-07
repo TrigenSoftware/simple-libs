@@ -53,5 +53,70 @@ describe('hosted-git-info', () => {
         expect(parseHostedGitUrl(url)).toEqual(data)
       })
     })
+
+    it.each([
+      'git://github.com/acme/repo.git/tree/main',
+      'git+https://github.com/acme/repo/tree/main',
+      'https://github.com/acme/repo.git/tree/main',
+      'https://github.com/acme/repo/tree/main/packages/foo'
+    ])('should parse a branch page url %s', (url) => {
+      expect(parseHostedGitUrl(url)).toEqual({
+        type: 'github',
+        host: 'https://github.com',
+        owner: 'acme',
+        project: 'repo',
+        url: 'https://github.com/acme/repo/tree/main'
+      })
+    })
+
+    it('should parse a GitLab branch page url with subgroups', () => {
+      expect(parseHostedGitUrl('https://gitlab.com/group/subgroup/repo/-/tree/main/packages/foo')).toEqual({
+        type: 'gitlab',
+        host: 'https://gitlab.com',
+        owner: 'group/subgroup',
+        project: 'repo',
+        url: 'https://gitlab.com/group/subgroup/repo/tree/main'
+      })
+    })
+
+    it('should parse a Bitbucket branch page url', () => {
+      expect(parseHostedGitUrl('https://bitbucket.org/acme/repo/src/main/packages/foo')).toEqual({
+        type: 'bitbucket',
+        host: 'https://bitbucket.org',
+        owner: 'acme',
+        project: 'repo',
+        url: 'https://bitbucket.org/acme/repo/src/main'
+      })
+    })
+
+    it('should parse a SourceHut branch page url', () => {
+      expect(parseHostedGitUrl('https://git.sr.ht/~acme/repo/tree/main')).toEqual({
+        type: 'sourcehut',
+        host: 'https://git.sr.ht',
+        owner: '~acme',
+        project: 'repo',
+        url: 'https://git.sr.ht/~acme/repo/tree/main'
+      })
+    })
+
+    it('should parse a branch page url on an unknown host', () => {
+      expect(parseHostedGitUrl('https://git.example.com/group/subgroup/repo/-/tree/main')).toEqual({
+        type: '',
+        host: 'https://git.example.com',
+        owner: 'group/subgroup',
+        project: 'repo',
+        url: 'https://git.example.com/group/subgroup/repo/tree/main'
+      })
+    })
+
+    it('should not treat a GitLab subgroup named tree as a branch page', () => {
+      expect(parseHostedGitUrl('https://gitlab.com/group/team/tree/repo.git')).toEqual({
+        type: 'gitlab',
+        host: 'https://gitlab.com',
+        owner: 'group/team/tree',
+        project: 'repo',
+        url: 'https://gitlab.com/group/team/tree/repo'
+      })
+    })
   })
 })
