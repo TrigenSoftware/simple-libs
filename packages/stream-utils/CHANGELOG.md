@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/TrigenSoftware/simple-libs/compare/stream-utils%402.0.0...stream-utils%402.0.1) (2026-12-19)
+
+### Bug Fixes
+
+* keep characters split between chunks ([#78](https://github.com/TrigenSoftware/simple-libs/issues/78)) ([558a01a](https://github.com/TrigenSoftware/simple-libs/commit/558a01aa18a6c197305e410253b402674133c8f9))
+
 ## [2.0.0](https://github.com/TrigenSoftware/simple-libs/compare/stream-utils@1.2.0...stream-utils@2.0.0) (2026-06-25)
 
 ### ⚠ BREAKING CHANGES
