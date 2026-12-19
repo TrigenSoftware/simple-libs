@@ -20,6 +20,10 @@ function stream(id: string, time: number) {
   return child.stdout
 }
 
+function byteStream(text: string) {
+  return Readable.from(Array.from(Buffer.from(text), byte => Buffer.from([byte])))
+}
+
 describe('stream-utils', () => {
   describe('mergeReadables', () => {
     it('should merge multiple readable streams', async () => {
@@ -51,6 +55,16 @@ describe('stream-utils', () => {
         '4',
         '5',
         '6'
+      ])
+    })
+
+    it('should keep characters split between chunks', async () => {
+      const result = await toArray(splitStream(byteStream('é 日本 🎉'), ' '))
+
+      expect(result).toEqual([
+        'é',
+        '日本',
+        '🎉'
       ])
     })
   })
@@ -91,6 +105,16 @@ describe('stream-utils', () => {
         [4],
         [5],
         [6]
+      ])
+    })
+
+    it('should keep characters split between chunks', async () => {
+      const result = await toArray(parseJsonStream(byteStream('["é"]\n["日本"]\n["🎉"]')))
+
+      expect(result).toEqual([
+        ['é'],
+        ['日本'],
+        ['🎉']
       ])
     })
   })
