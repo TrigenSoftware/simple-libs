@@ -1,4 +1,5 @@
 import { Readable } from 'stream'
+import { StringDecoder } from 'string_decoder'
 
 /**
  * Get all items from an async iterable and return them as an array.
@@ -98,12 +99,14 @@ export async function* splitStream(
   stream: AsyncIterable<string | Buffer>,
   separator: string
 ) {
+  // Keeps an incomplete character until the next chunk
+  const decoder = new StringDecoder('utf8')
   let chunk: string | Buffer
   let payload: string[]
   let buffer = ''
 
   for await (chunk of stream) {
-    buffer += chunk.toString()
+    buffer += decoder.write(chunk)
 
     if (buffer.includes(separator)) {
       payload = buffer.split(separator)
@@ -112,6 +115,8 @@ export async function* splitStream(
       yield* payload
     }
   }
+
+  buffer += decoder.end()
 
   if (buffer) {
     yield buffer
@@ -128,13 +133,15 @@ export async function* parseJsonStream<T>(
   stream: AsyncIterable<string | Buffer>,
   delimiter = /\r?\n/
 ) {
+  // Keeps an incomplete character until the next chunk
+  const decoder = new StringDecoder('utf8')
   let chunk: string | Buffer
   let payload: string[]
   let buffer = ''
   let json: string
 
   for await (chunk of stream) {
-    buffer += chunk.toString()
+    buffer += decoder.write(chunk)
 
     if (delimiter.test(buffer)) {
       payload = buffer.split(delimiter)
@@ -145,6 +152,8 @@ export async function* parseJsonStream<T>(
       }
     }
   }
+
+  buffer += decoder.end()
 
   if (buffer) {
     yield JSON.parse(buffer) as T
