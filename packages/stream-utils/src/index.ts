@@ -143,13 +143,12 @@ export async function* parseJsonStream<T>(
   for await (chunk of stream) {
     buffer += decoder.write(chunk)
 
-    if (delimiter.test(buffer)) {
-      payload = buffer.split(delimiter)
-      buffer = payload.pop() || ''
+    // Unlike `test`, `split` ignores `lastIndex` and the global and sticky flags
+    payload = buffer.split(delimiter)
+    buffer = payload.pop() || ''
 
-      for (json of payload) {
-        yield JSON.parse(json) as T
-      }
+    for (json of payload) {
+      yield JSON.parse(json) as T
     }
   }
 

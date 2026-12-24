@@ -117,5 +117,19 @@ describe('stream-utils', () => {
         ['🎉']
       ])
     })
+
+    it.each([/\n/g, /\n/y])('should ignore flags of delimiter %s', async (delimiter) => {
+      const stream = Readable.from([
+        '12345\n',
+        '1\n2'
+      ])
+      const result = await toArray(parseJsonStream(stream, delimiter))
+
+      expect(result).toEqual([
+        12345,
+        1,
+        2
+      ])
+    })
   })
 })
